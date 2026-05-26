@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تهنئة عيد الأضحى | Eid Mubarak</title>
+  <style>
+    /* =========================
+       Base & Theme Variables
+    ========================== */
+    :root {
+      --bg-1: #07121f;
+      --bg-2: #0e2333;
+      --bg-3: #102f1f;
+      --gold: #f4cf7f;
+      --gold-deep: #b58a2c;
+      --green: #1f8f62;
+      --mint: #8fd8b5;
+      --white: #f8fbff;
+      --glass: rgba(255,255,255,0.11);
+      --glass-border: rgba(255,255,255,0.22);
+      --shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Tajawal", "Cairo", "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at 20% -10%, #27456b 0%, transparent 35%),
+                  radial-gradient(circle at 80% 10%, #375420 0%, transparent 40%),
+                  linear-gradient(180deg, var(--bg-2), var(--bg-1));
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* Subtle zellige-inspired repeating pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(45deg, rgba(244,207,127,.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(244,207,127,.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(143,216,181,.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(143,216,181,.05) 75%);
+      background-size: 34px 34px;
+      background-position: 0 0, 0 17px, 17px -17px, -17px 0;
+      opacity: .5;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      isolation: isolate;
+    }
+
+    /* =========================
+       Sky elements
+    ========================== */
+    .moon {
+      position: absolute;
+      top: 10vh;
+      right: 8vw;
+      width: clamp(56px, 17vw, 95px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff6cf, #e8c676 60%, #c79430);
+      box-shadow: 0 0 30px rgba(244,207,127,0.5), 0 0 70px rgba(244,207,127,0.25);
+    }
+    .moon::after {
+      content: "";
+      position: absolute;
+      inset: 14% 0 0 18%;
+      border-radius: 50%;
+      background: var(--bg-2);
+    }
+
+    .star, .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 7px #fff;
+      animation: twinkle var(--d, 2.5s) ease-in-out infinite;
+      opacity: .9;
+    }
+
+    .particle {
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #fff8cd, #f4cf7f 60%, transparent 75%);
+      box-shadow: 0 0 20px rgba(244,207,127,.6);
+      animation: floatUp var(--d, 6s) linear infinite;
+      opacity: .5;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.8); opacity: .2; }
+      50% { transform: scale(1.6); opacity: 1; }
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(20px) translateX(0); opacity: 0; }
+      20% { opacity: .55; }
+      100% { transform: translateY(-70vh) translateX(12px); opacity: 0; }
+    }
+
+    /* Lanterns */
+    .lantern {
+      position: absolute;
+      top: 0;
+      width: clamp(28px, 8vw, 42px);
+      height: clamp(44px, 12vw, 66px);
+      background: linear-gradient(180deg, #ffe8b0, #d49d36 70%, #8b5b16);
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(244,207,127,0.45);
+      transform-origin: top center;
+      animation: swing 4s ease-in-out infinite;
+      z-index: 1;
+    }
+    .lantern::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      width: 2px;
+      height: 60px;
+      background: linear-gradient(#d8d8d8, #8a8a8a);
+      transform: translateX(-50%);
+    }
+    .lantern::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.3);
+    }
+    .lantern.left { left: 10vw; animation-delay: -1s; }
+    .lantern.right { right: 10vw; }
+    @keyframes swing {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    /* =========================
+       Main Cards
+    ========================== */
+    .card {
+      width: min(100%, 560px);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 1.2rem;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    h1 {
+      margin: 0 0 .8rem;
+      font-size: clamp(1.2rem, 4vw, 1.8rem);
+      line-height: 1.6;
+      color: #fff8ea;
+    }
+    p { line-height: 1.85; margin: .5rem 0; }
+
+    .input-wrap {
+      display: grid;
+      gap: .7rem;
+      margin-top: 1rem;
+    }
+    input {
+      width: 100%;
+      padding: .9rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.12);
+      color: var(--white);
+      font-size: 1rem;
+      outline: none;
+      direction: auto;
+      text-align: center;
+    }
+    input::placeholder { color: #e7e7e7c7; }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: .9rem 1rem;
+      font-size: 1rem;
+      color: #1b1607;
+      background: linear-gradient(135deg, #ffeab8, #f4cf7f, #d8a741);
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+      min-height: 48px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Gift stage */
+    .gift-stage { margin-top: .8rem; }
+    .gift {
+      width: 120px;
+      margin: .6rem auto 0;
+      position: relative;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+    .gift .box {
+      height: 78px;
+      border-radius: 14px;
+      background: linear-gradient(140deg, #2b8f65, #14533a);
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .gift .lid {
+      height: 22px;
+      border-radius: 12px;
+      margin-bottom: 2px;
+      background: linear-gradient(130deg, #fce5ab, #d59e33);
+      transform-origin: left center;
+      transition: transform .6s ease;
+    }
+    .ribbon-v, .ribbon-h {
+      position: absolute;
+      background: #f4cf7f;
+    }
+    .ribbon-v { width: 16px; height: 100%; left: 50%; transform: translateX(-50%); }
+    .ribbon-h { height: 14px; width: 100%; top: 38%; }
+    .gift.open .lid { transform: rotate(-42deg) translate(-12px, -14px); }
+
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+
+    /* Greeting */
+    .greet-card {
+      border: 1px solid rgba(244,207,127,.45);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08));
+      margin-top: .8rem;
+      border-radius: 20px;
+      padding: 1rem;
+    }
+    .title {
+      color: #fff2c9;
+      font-size: clamp(1.35rem, 5vw, 2rem);
+      margin: .2rem 0 .7rem;
+      text-shadow: 0 2px 12px rgba(244,207,127,.35);
+    }
+
+    .actions {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .55rem;
+    }
+    .actions button { font-size: .95rem; }
+
+    .badge {
+      position: absolute;
+      left: 14px;
+      top: -14px;
+      background: linear-gradient(130deg,#f9e3af,#d79b27);
+      color: #302100;
+      font-size: .7rem;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: .4rem .65rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,.25);
+      animation: badgeSpin 4s linear infinite;
+    }
+    @keyframes badgeSpin { from{transform:rotate(-8deg)} 50%{transform:rotate(8deg)} to{transform:rotate(-8deg)} }
+
+    /* Eid floating mini cards */
+    .float-card {
+      position: absolute;
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 14px;
+      padding: .45rem .6rem;
+      font-size: .75rem;
+      box-shadow: var(--shadow);
+      animation: bob 5s ease-in-out infinite;
+      z-index: 2;
+      backdrop-filter: blur(5px);
+    }
+    .float1 { top: 20%; left: 4%; }
+    .float2 { top: 68%; right: 4%; animation-delay: -1.3s; }
+    .float3 { top: 55%; left: 2%; animation-delay: -.5s; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    /* =========================
+       3D-style Sheep
+    ========================== */
+    .sheep {
+      width: clamp(140px, 45vw, 210px);
+      height: clamp(110px, 32vw, 150px);
+      margin: .8rem auto 0;
+      position: relative;
+      animation: hop 3.6s ease-in-out infinite;
+      z-index: 3;
+    }
+    @keyframes hop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      42% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-16px) scale(1.02); }
+      58% { transform: translateY(0) scale(1); }
+    }
+    .body {
+      position: absolute;
+      width: 70%;
+      height: 60%;
+      left: 16%;
+      top: 18%;
+      background: radial-gradient(circle at 35% 30%, #fff, #e6ecf4 65%, #bac5d1);
+      border-radius: 50px;
+      box-shadow: inset -10px -9px 16px rgba(0,0,0,.08), 0 12px 20px rgba(0,0,0,.2);
+    }
+    .wool { position:absolute; background: #f7fbff; border-radius:50%; box-shadow: inset -3px -5px 8px rgba(0,0,0,.08); }
+    .w1 { width: 38px; height: 38px; right: 8%; top: 2%; }
+    .w2 { width: 34px; height: 34px; right: 24%; top: -4%; }
+    .w3 { width: 30px; height: 30px; right: 40%; top: 0%; }
+
+    .head {
+      position: absolute;
+      width: 34%;
+      height: 44%;
+      left: 0;
+      top: 28%;
+      background: linear-gradient(160deg, #f8e8d5, #dbbe9a 75%);
+      border-radius: 40px;
+      box-shadow: inset -4px -8px 12px rgba(0,0,0,.11);
+    }
+    .ear { position: absolute; width: 20px; height: 14px; background:#e3c5a0; border-radius: 16px; top: -5px; }
+    .ear.left { right: 1px; transform: rotate(20deg); }
+    .ear.right { left: 4px; transform: rotate(-20deg); }
+    .eye {
+      position: absolute; top: 18px; width: 8px; height: 8px; background:#222; border-radius:50%;
+      animation: blink 4.2s infinite;
+    }
+    .eye.e1 { right: 24px; }
+    .eye.e2 { right: 10px; }
+    @keyframes blink { 0%,46%,50%,100%{transform:scaleY(1)} 48%{transform:scaleY(.1)} }
+    .nose { position: absolute; right: 13px; bottom: 10px; width: 14px; height: 9px; background:#c88f7e; border-radius: 14px; }
+    .leg {
+      position: absolute;
+      width: 12px; height: 34px;
+      bottom: 4px;
+      background: linear-gradient(#dcbf99, #b98f64);
+      border-radius: 12px;
+      box-shadow: inset -2px -4px 5px rgba(0,0,0,.14);
+    }
+    .l1{ left: 52px; } .l2{ left: 78px; } .l3{ left: 114px; } .l4{ left: 138px; }
+
+    /* Confetti pieces */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      top: -20px;
+      border-radius: 3px;
+      opacity: .9;
+      animation: drop 3.8s linear forwards;
+      z-index: 30;
+    }
+    @keyframes drop {
+      to { transform: translateY(115vh) rotate(680deg); opacity: 0; }
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 25;
+      border-radius: 999px;
+      padding: .7rem .9rem;
+      font-size: .88rem;
+    }
+
+    @media (min-width: 768px) {
+      .scene { padding: 2rem; }
+      .actions { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <!-- Night sky decor -->
+    <div class="moon"></div>
+    <div class="lantern left"></div>
+    <div class="lantern right"></div>
+
+    <div class="float-card float1">✨ عيدكم مبروك</div>
+    <div class="float-card float2">🕌 تقبل الله</div>
+    <div class="float-card float3">🌙 فرحة العيد</div>
+
+    <!-- Welcome card -->
+    <section class="card" id="welcomeCard">
+      <div class="badge">Eid 2026</div>
+      <h1>دخل سميتك باش توصلك تهنئة خاصة بالعيد</h1>
+      <p>Welcome 🌙 أدخل اسمك بالعربية، الفرنسية أو الإنجليزية</p>
+      <div class="input-wrap">
+        <input id="nameInput" type="text" maxlength="35" placeholder="مثال: أمينة / Youssef / Sara" autocomplete="name" />
+        <button id="showBtn">شوف التهنئة ديالك 🎁</button>
+      </div>
+      <div class="gift-stage hidden" id="giftStage">
+        <p>كليكي على الهدية باش تتحل المفاجأة 🎉</p>
+        <div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Open gift">
+          <div class="lid"></div>
+          <div class="box">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personalized greeting card -->
+    <section class="card hidden" id="greetingCard">
+      <div class="badge">مبارك سعيد</div>
+      <div class="greet-card">
+        <h2 class="title" id="personalTitle">عيد مبارك سعيد يا صديقي 🐏</h2>
+        <p>الله يدخل عليك هاد العيد بالصحة، الستر، الرزق، الفرح، وراحة البال. تقبل الله منا ومنكم صالح الأعمال.</p>
+        <p><strong>من طرف: Walid Charef 🤍</strong></p>
+      </div>
+
+      <div class="sheep" aria-hidden="true">
+        <div class="head"><span class="ear left"></span><span class="ear right"></span><span class="eye e1"></span><span class="eye e2"></span><span class="nose"></span></div>
+        <div class="body"><span class="wool w1"></span><span class="wool w2"></span><span class="wool w3"></span></div>
+        <span class="leg l1"></span><span class="leg l2"></span><span class="leg l3"></span><span class="leg l4"></span>
+      </div>
+
+      <div class="actions">
+        <button id="replayBtn">🔁 عاود المفاجأة</button>
+        <button id="shareBtn">📲 مشاركة واتساب</button>
+        <button id="copyBtn">📋 نسخ التهنئة</button>
+      </div>
+    </section>
+  </main>
+
+  <button class="music-btn" id="musicBtn" aria-pressed="false">🎵 تشغيل الموسيقى</button>
+
+  <script>
+    // =========================
+    // DOM references
+    // =========================
+    const scene = document.querySelector('.scene');
+    const welcomeCard = document.getElementById('welcomeCard');
+    const greetingCard = document.getElementById('greetingCard');
+    const showBtn = document.getElementById('showBtn');
+    const replayBtn = document.getElementById('replayBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const nameInput = document.getElementById('nameInput');
+    const giftStage = document.getElementById('giftStage');
+    const giftBox = document.getElementById('giftBox');
+    const personalTitle = document.getElementById('personalTitle');
+    const musicBtn = document.getElementById('musicBtn');
+
+    let visitorName = '';
+
+    // =========================
+    // Star & particle generators
+    // =========================
+    for (let i = 0; i < 44; i++) {
+      const s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 70 + 'vh';
+      s.style.setProperty('--d', (1.6 + Math.random() * 3.8) + 's');
+      scene.appendChild(s);
+    }
+
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.bottom = '-20px';
+      p.style.setProperty('--d', (4 + Math.random() * 6) + 's');
+      p.style.animationDelay = (-Math.random() * 8) + 's';
+      scene.appendChild(p);
+    }
+
+    // =========================
+    // Confetti helper
+    // =========================
+    function burstConfetti(amount = 70) {
+      const palette = ['#f4cf7f', '#48bf91', '#ffffff', '#f29ec2', '#83c5ff'];
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = palette[Math.floor(Math.random() * palette.length)];
+        piece.style.animationDuration = (2.7 + Math.random() * 2) + 's';
+        piece.style.transform = `translateY(0) rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    // =========================
+    // Gift + greeting flow
+    // =========================
+    showBtn.addEventListener('click', () => {
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameInput.focus();
+        nameInput.placeholder = 'كتب الاسم ديالك من فضلك 💫';
+        return;
+      }
+      visitorName = val;
+      giftStage.classList.remove('hidden');
+      showBtn.disabled = true;
+      showBtn.textContent = 'الهدية واجدة 🎁';
+    });
+
+    function revealGreeting() {
+      giftBox.classList.add('open');
+      burstConfetti(90);
+
+      setTimeout(() => {
+        welcomeCard.classList.add('hidden');
+        greetingCard.classList.remove('hidden');
+        personalTitle.textContent = `عيد مبارك سعيد يا ${visitorName} 🐏`;
+        burstConfetti(60);
+      }, 760);
+    }
+
+    giftBox.addEventListener('click', revealGreeting);
+    giftBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        revealGreeting();
+      }
+    });
+
+    replayBtn.addEventListener('click', () => {
+      greetingCard.classList.add('hidden');
+      welcomeCard.classList.remove('hidden');
+      giftStage.classList.add('hidden');
+      showBtn.disabled = false;
+      showBtn.textContent = 'شوف التهنئة ديالك 🎁';
+      giftBox.classList.remove('open');
+      burstConfetti(30);
+    });
+
+    // =========================
+    // Share / Copy actions
+    // =========================
+    function greetingText() {
+      return `عيد مبارك سعيد يا ${visitorName} 🐏\nالله يدخل عليك هاد العيد بالصحة، الستر، الرزق، الفرح، وراحة البال. تقبل الله منا ومنكم صالح الأعمال.\nمن طرف: Walid Charef 🤍`;
+    }
+
+    shareBtn.addEventListener('click', async () => {
+      const text = greetingText();
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Eid Mubarak', text, url });
+        } catch (_) {}
+      } else {
+        const waLink = `https://wa.me/?text=${encodeURIComponent(text + '\n' + url)}`;
+        window.open(waLink, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = greetingText();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = '✅ تم النسخ';
+        setTimeout(() => copyBtn.textContent = '📋 نسخ التهنئة', 1500);
+      } catch (_) {
+        const tmp = document.createElement('textarea');
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+      }
+    });
+
+    // =========================
+    // Soft music (no autoplay) using WebAudio
+    // =========================
+    let audioCtx;
+    let gain;
+    let osc;
+    let isPlaying = false;
+
+    function startMusic() {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      gain = audioCtx.createGain();
+      const gain2 = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.value = 220;
+      osc2.type = 'triangle';
+      osc2.frequency.value = 329.63;
+
+      gain.gain.value = 0.03;
+      gain2.gain.value = 0.015;
+
+      osc.connect(gain).connect(audioCtx.destination);
+      osc2.connect(gain2).connect(audioCtx.destination);
+      osc.start();
+      osc2.start();
+
+      // gentle pitch movement
+      const notes = [220, 246.94, 261.63, 293.66, 329.63, 293.66];
+      let i = 0;
+      startMusic.timer = setInterval(() => {
+        i = (i + 1) % notes.length;
+        osc.frequency.setTargetAtTime(notes[i], audioCtx.currentTime, 0.3);
+      }, 900);
+
+      startMusic.stop = () => {
+        clearInterval(startMusic.timer);
+        osc.stop();
+        osc2.stop();
+        audioCtx.close();
+      };
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (!isPlaying) {
+        startMusic();
+        isPlaying = true;
+        musicBtn.textContent = '🔇 إيقاف الموسيقى';
+        musicBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        startMusic.stop?.();
+        isPlaying = false;
+        musicBtn.textContent = '🎵 تشغيل الموسيقى';
+        musicBtn.setAttribute('aria-pressed', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
